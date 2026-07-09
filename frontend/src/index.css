@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Muon design tokens — semantic colors as space-separated RGB channels so
+   Tailwind's <alpha-value> opacity modifiers work.
+   Palette: calm slate neutrals + indigo primary + emerald/rose deltas.
+--------------------------------------------------------------------------- */
+@layer base {
+  :root,
+  [data-theme='light'] {
+    --bg: 247 248 250; /* #F7F8FA */
+    --bg-subtle: 241 243 246;
+    --surface: 255 255 255;
+    --surface-2: 249 250 252;
+    --border: 226 230 236; /* slate-200-ish */
+    --border-strong: 203 209 219;
+    --fg: 15 23 42; /* slate-900 */
+    --fg-muted: 90 100 118; /* slate-500/600 */
+    --fg-subtle: 139 148 163;
+    --primary: 79 70 229; /* indigo-600 #4F46E5 */
+    --primary-fg: 255 255 255;
+    --primary-soft: 238 238 252;
+    --accent: 13 148 136; /* teal-600 — chart secondary */
+    --positive: 5 150 105; /* emerald-600 */
+    --positive-soft: 224 245 236;
+    --negative: 225 45 74; /* rose-600 */
+    --negative-soft: 253 232 236;
+    --warning: 202 138 4; /* amber-600 */
+    --warning-soft: 253 244 220;
+    --ring: 99 102 241;
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
+    --bg: 9 11 16; /* near-black slate #090B10 */
+    --bg-subtle: 13 16 23;
+    --surface: 20 23 31; /* #14171F */
+    --surface-2: 26 30 40;
+    --border: 34 39 51; /* subtle but visible */
+    --border-strong: 51 58 74;
+    --fg: 236 238 243; /* off-white */
+    --fg-muted: 148 157 173;
+    --fg-subtle: 108 117 133;
+    --primary: 129 140 248; /* indigo-400 — lighter for dark */
+    --primary-fg: 12 14 20;
+    --primary-soft: 32 34 58;
+    --accent: 45 212 191; /* teal-300 */
+    --positive: 52 211 153; /* emerald-400 */
+    --positive-soft: 18 42 35;
+    --negative: 251 113 133; /* rose-400 */
+    --negative-soft: 46 22 30;
+    --warning: 251 191 36; /* amber-400 */
+    --warning-soft: 44 35 14;
+    --ring: 129 140 248;
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Number-heavy elements read best with tabular figures */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  ::selection {
+    background: rgb(var(--primary) / 0.22);
+  }
+
+  /* Refined scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--border-strong)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgb(var(--border-strong));
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--fg-subtle));
+    background-clip: content-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-surface shadow-card;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-border/60;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--fg) / 0.06),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .skeleton::after {
+    animation: none;
+  }
+}

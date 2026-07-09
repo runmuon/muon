@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: muon
+      POSTGRES_PASSWORD: muon
+      POSTGRES_DB: muon
+    volumes:
+      - muon_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U muon -d muon"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://muon:muon@db:5432/muon
+      MUON_JWT_SECRET: change-me-in-production
+      MUON_BIND: 0.0.0.0:8080
+      RUST_LOG: info,muon=debug
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+    volumes:
+      # serve the built tracker at /tracker.js
+      - ./tracker/dist/tracker.js:/usr/share/nginx/html/tracker.js:ro
+
+volumes:
+  muon_pgdata:
