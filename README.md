@@ -1,14 +1,15 @@
 # Muon
 
-**Open-source product analytics that help you understand what changed, why it changed,
-and who was affected.**
+**An open-source, intelligent web and product analytics system that explains
+what changed, why it changed and who was affected.**
 
-Muon is a fast, self-hostable analytics stack for teams that want more than traffic
-charts. It combines Umami-compatible web analytics, product events, funnels and
-lightweight browser health in one Rust + PostgreSQL backend with a React dashboard.
+Muon is a fast, self-hostable intelligent analytics stack for teams that want more than
+traffic charts. It combines Umami-compatible web analytics, product events,
+funnels and lightweight browser health in one Rust + PostgreSQL backend with a
+React dashboard.
 
-Use it when you want the simplicity of Umami, the control of open source, and a path
-toward product intelligence that explains movement instead of only counting it.
+Use it when you want the simplicity of Umami, the control of open source, and
+product intelligence that explains movement instead of only counting it.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f766e.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/backend-Rust-b7410e.svg)](backend)
