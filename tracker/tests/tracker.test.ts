@@ -139,14 +139,14 @@ describe('custom event track()', () => {
     await loadTracker({ 'data-website-id': PROJECT, 'data-host-url': HOST });
     fetchMock.mock.calls.length = 0; // drop the auto pageview
 
-    (window as any).muon.track('signup', { plan: 'pro', seats: 5 });
+    (window as any).muon.track('checkout_started', { cartValue: 12800, currency: 'USD' });
 
     const bodies = sentBodies();
     const evt = bodies.find((b) => b.type === 'custom');
     expect(evt).toBeTruthy();
     expect(evt.project).toBe(PROJECT);
-    expect(evt.name).toBe('signup');
-    expect(evt.properties).toEqual({ plan: 'pro', seats: 5 });
+    expect(evt.name).toBe('checkout_started');
+    expect(evt.properties).toEqual({ cartValue: 12800, currency: 'USD' });
     expect(evt.url).toBe('/');
   });
 
@@ -155,25 +155,25 @@ describe('custom event track()', () => {
     fetchMock.mock.calls.length = 0;
 
     expect(typeof (window as any).umami.track).toBe('function');
-    (window as any).umami.track('cta_click');
+    (window as any).umami.track('checkout_started');
 
     const evt = sentBodies().find((b) => b.type === 'custom');
     expect(evt).toBeTruthy();
-    expect(evt.name).toBe('cta_click');
+    expect(evt.name).toBe('checkout_started');
   });
 
   it('identify() persists distinctId and setRelease() attaches release', async () => {
     await loadTracker({ 'data-website-id': PROJECT, 'data-host-url': HOST });
     fetchMock.mock.calls.length = 0;
 
-    (window as any).muon.identify('user_123');
-    (window as any).muon.setRelease('1.8.4');
-    expect(window.localStorage.getItem('muon.did')).toBe('user_123');
+    (window as any).muon.identify('acct_9f4c2a');
+    (window as any).muon.setRelease('web-2026.07.09');
+    expect(window.localStorage.getItem('muon.did')).toBe('acct_9f4c2a');
 
     (window as any).muon.track('purchase');
     const evt = sentBodies().find((b) => b.type === 'custom');
-    expect(evt.distinctId).toBe('user_123');
-    expect(evt.release).toBe('1.8.4');
+    expect(evt.distinctId).toBe('acct_9f4c2a');
+    expect(evt.release).toBe('web-2026.07.09');
   });
 });
 

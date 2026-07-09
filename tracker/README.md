@@ -25,17 +25,17 @@ The first pageview is sent on load. SPA route changes are tracked automatically.
 ## JavaScript API
 
 ```js
-muon.track("signup_completed", { plan: "pro" });
-muon.identify("user_123");
-muon.setRelease("1.8.4");
+muon.track("checkout_started", { cartValue: 12800, currency: "USD" });
+muon.identify("acct_9f4c2a");
+muon.setRelease("web-2026.07.09");
 muon.stop();
 ```
 
 Existing Umami calls continue to work:
 
 ```js
-umami.track("cta_click", { location: "hero" });
-umami.identify("user_123");
+umami.track("checkout_started", { cartValue: 12800 });
+umami.identify("acct_9f4c2a");
 ```
 
 ## Configuration

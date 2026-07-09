@@ -29,16 +29,16 @@ documented separately and is **not** what SDKs should target.
 {
   "project":    "uuid",         // required — the project/website id
   "type":       "page_view",    // "page_view" | "custom" | "browser_error"
-  "name":       "signup_done",  // custom event name, or the error type ("TypeError")
+  "name":       "checkout_started", // custom event name, or the error type ("TypeError")
   "url":        "/pricing?q=1", // path or absolute URL (query is split out server-side)
   "referrer":   "https://…",
   "hostname":   "app.example.com",
   "title":      "Pricing",
   "screen":     "1920x1080",
   "language":   "en-US",
-  "release":    "1.8.4",        // app/build version — powers release-aware insights
-  "distinctId": "user_123",     // set via identify(); associates events to a user
-  "properties": { "plan": "pro" },  // arbitrary custom-event data
+  "release":    "web-2026.07.09", // app/build version — powers release-aware insights
+  "distinctId": "acct_9f4c2a",    // set via identify(); associates events to an account/user
+  "properties": { "cartValue": 12800, "currency": "USD" }, // arbitrary custom-event data
 
   // browser_error / crash only:
   "message":    "Cannot read properties of undefined",

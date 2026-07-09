@@ -143,7 +143,7 @@ export function SettingsPage() {
               <p className="mt-3 text-xs text-fg-muted">
                 Track custom events from your app with{' '}
                 <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.7rem] text-fg">
-                  muon.track('signup_completed', {'{'} plan: 'pro' {'}'})
+                  muon.track('checkout_started', {'{'} cartValue: 12800, currency: 'USD' {'}'})
                 </code>
                 .
               </p>

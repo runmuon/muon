@@ -90,15 +90,15 @@ Add the tracker to a page served by your app:
 Send product events from the browser:
 
 ```js
-muon.track("signup_completed", { plan: "pro" });
-muon.identify("user_123");
-muon.setRelease("1.8.4");
+muon.track("checkout_started", { cartValue: 12800, currency: "USD" });
+muon.identify("acct_9f4c2a");
+muon.setRelease("web-2026.07.09");
 ```
 
 Existing Umami instrumentation keeps working through the compatibility alias:
 
 ```js
-umami.track("cta_click", { location: "hero" });
+umami.track("checkout_started", { cartValue: 12800 });
 ```
 
 ## Umami Compatibility

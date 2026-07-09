@@ -53,7 +53,7 @@ export function EventsPage() {
             <EmptyState
               icon={<MousePointerClick className="h-5 w-5" />}
               title="No custom events yet"
-              description="Track events with muon.track('signup_completed', { plan: 'pro' })."
+              description="Track events with muon.track('checkout_started', { cartValue: 12800, currency: 'USD' })."
             />
           ) : (
             <HorizontalBarChart data={topEvents.data ?? []} max={12} />
